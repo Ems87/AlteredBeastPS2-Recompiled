@@ -10,8 +10,7 @@
   <a href="#download-and-play">Download and play</a> ·
   <a href="#mods">Mods</a> ·
   <a href="#features">Features</a> ·
-  <a href="#credits">Credits</a> ·
-  <a href="#license">License</a>
+  <a href="#credits">Credits</a>
 </p>
 
 A PC version of *Project Altered Beast*. It works with the European disc (SLES-53024). You download
@@ -35,7 +34,7 @@ No emulator to set up and nothing else to install.
 ## Download and play
 
 1. **Download** the latest package from the
-   [Releases page](/latest):
+   [Releases page](https://github.com/Ems87/AlteredBeastPS2-Recompiled/releases/latest):
    the `.zip` for Windows 10/11.
 2. **Unpack** it where do you want the game to be installed and start `AlteredBeastLauncher.exe`.
 3. **Select disc image**, a `.iso` file. The launcher checks
@@ -49,7 +48,7 @@ Your saves are kept in the `saves` folder next to the launcher.
 ## Mods
 The `replacements` folder of **HD Texture Packs** must be located inside `/mods`. The `videos` folder of **HD Cutscenes** must be located inside the `/mods` folder. To enable/disable, open the Overlay Menu `F1` and go to Tools.
 - **HD Texture Packs:** [Download](https://archive.org/download/pcsx2-hd-texture-packs/Altered%20Beast%20%28Europe%29%20%5BSLES-53024%5D%20HD%20Remaster.rar)
-- **HD Cutscenes:** [Download](https://example.com)
+- **HD Cutscenes:** [Download](https://github.com/Ems87/AlteredBeastPS2-Recompiled/releases/tag/v1.0.0)
 
 ## Features
 
