@@ -1,0 +1,244 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Altered Beast (Europe) PS2 disc image (.iso, SLES-53024)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": ["iso"]
+        }
+      ],
+      "check": {
+        "iso9660": "SLES_530.24"
+      }
+    }
+  ],
+  "prepare": {
+    "program": ["bin/AlteredBeastPC.exe"],
+    "args": ["--prepare", "--game={input:game}", "--data={data}"],
+    "label": "Extracting game files from your PS2 ISO",
+    "done": ["{data}/game/SLES_530.24"]
+  },
+  "start": {
+    "program": ["bin/AlteredBeastPC.exe"],
+    "args": ["--data={data}"],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        { "path": "{data}/config.ini" }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display Mode",
+      "group": "Video",
+      "help": "Choose between windowed, borderless, or fullscreen display.",
+      "choices": [
+        { "label": "Windowed", "set": { "Video/display_mode": "0", "Video/fullscreen": "false" } },
+        { "label": "Fullscreen", "set": { "Video/display_mode": "1", "Video/fullscreen": "true" } },
+        { "label": "Borderless", "set": { "Video/display_mode": "2", "Video/fullscreen": "false" } }
+      ],
+      "defaults": { "Video/display_mode": "0", "Video/fullscreen": "false" }
+    },
+    {
+      "id": "resolution",
+      "label": "Window Resolution",
+      "group": "Video",
+      "help": "Output resolution of the game window.",
+      "choices": [
+        { "label": "1280x720", "set": { "Video/width": "1280", "Video/height": "720" } },
+        { "label": "1600x900", "set": { "Video/width": "1600", "Video/height": "900" } },
+        { "label": "1920x1080", "set": { "Video/width": "1920", "Video/height": "1080" } },
+        { "label": "2560x1440", "set": { "Video/width": "2560", "Video/height": "1440" } },
+        { "label": "3840x2160", "set": { "Video/width": "3840", "Video/height": "2160" } }
+      ],
+      "defaults": { "Video/width": "1920", "Video/height": "1080" }
+    },
+    {
+      "id": "lock_4_3",
+      "label": "Lock 4:3 Aspect Ratio",
+      "group": "Video",
+      "help": "Turn off for 16:9 widescreen, or on for the original 4:3 picture.",
+      "choices": [
+        { "label": "Off (16:9)", "set": { "Video/aspect_ratio": "1", "Video/widescreen": "true" } },
+        { "label": "On (4:3)", "set": { "Video/aspect_ratio": "0", "Video/widescreen": "false" } }
+      ],
+      "defaults": { "Video/aspect_ratio": "1", "Video/widescreen": "true" }
+    },
+    {
+      "id": "region_hz",
+      "label": "Refresh Rate",
+      "group": "Video",
+      "help": "Original PAL 50Hz timing or 60Hz mode.",
+      "choices": [
+        { "label": "Original (50 Hz)", "set": { "Video/target_region_hz": "50" } },
+        { "label": "60 Hz", "set": { "Video/target_region_hz": "60" } }
+      ],
+      "defaults": { "Video/target_region_hz": "50" }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "group": "Video",
+      "help": "Synchronize frames with your monitor to prevent screen tearing.",
+      "choices": [
+        { "label": "On", "set": { "Performance/vsync": "true" } },
+        { "label": "Off", "set": { "Performance/vsync": "false" } }
+      ],
+      "defaults": { "Performance/vsync": "true" }
+    },
+    {
+      "id": "internal_scale",
+      "label": "Internal Resolution",
+      "group": "Graphics",
+      "help": "3D rendering multiplier above native PS2 resolution.",
+      "choices": [
+        { "label": "1x (Native PS2)", "set": { "Graphics/internal_scale": "1" } },
+        { "label": "2x (720p)", "set": { "Graphics/internal_scale": "2" } },
+        { "label": "3x (1080p)", "set": { "Graphics/internal_scale": "3" } },
+        { "label": "4x (1440p+)", "set": { "Graphics/internal_scale": "4" } }
+      ],
+      "defaults": { "Graphics/internal_scale": "1" }
+    },
+    {
+      "id": "texture_filter",
+      "label": "Texture Filtering",
+      "group": "Graphics",
+      "help": "Bilinear smooths textures; Nearest keeps sharp original pixels.",
+      "choices": [
+        { "label": "Bilinear", "set": { "Graphics/texture_filter": "1" } },
+        { "label": "Nearest", "set": { "Graphics/texture_filter": "0" } }
+      ],
+      "defaults": { "Graphics/texture_filter": "1" }
+    },
+    {
+      "id": "anisotropic",
+      "label": "Anisotropic Filtering",
+      "group": "Graphics",
+      "help": "Keeps distant floor and wall textures sharp at oblique angles.",
+      "choices": [
+        { "label": "Off", "set": { "Graphics/anisotropic_level": "1" } },
+        { "label": "2x", "set": { "Graphics/anisotropic_level": "2" } },
+        { "label": "4x", "set": { "Graphics/anisotropic_level": "4" } },
+        { "label": "8x", "set": { "Graphics/anisotropic_level": "8" } },
+        { "label": "16x", "set": { "Graphics/anisotropic_level": "16" } }
+      ],
+      "defaults": { "Graphics/anisotropic_level": "4" }
+    },
+    {
+      "id": "bloom",
+      "label": "Bloom",
+      "group": "Graphics",
+      "help": "Adds a soft glow to bright lights and effects.",
+      "choices": [
+        { "label": "Off", "set": { "Graphics/bloom_enabled": "false" } },
+        { "label": "On", "set": { "Graphics/bloom_enabled": "true" } }
+      ],
+      "defaults": { "Graphics/bloom_enabled": "false" }
+    },
+    {
+      "id": "hd_textures",
+      "label": "HD Texture Packs",
+      "group": "Graphics",
+      "help": "Load custom PCSX2 replacement textures from the mods/replacements folder.",
+      "choices": [
+        { "label": "Off", "set": { "Graphics/hd_textures": "false" } },
+        { "label": "On", "set": { "Graphics/hd_textures": "true" } }
+      ],
+      "defaults": { "Graphics/hd_textures": "false" }
+    },
+    {
+      "id": "hd_cutscenes",
+      "label": "HD Cutscenes",
+      "group": "Graphics",
+      "help": "Play upscaled MP4 cutscenes from the mods/videos folder.",
+      "choices": [
+        { "label": "Off", "set": { "Graphics/hd_cutscenes": "false" } },
+        { "label": "On", "set": { "Graphics/hd_cutscenes": "true" } }
+      ],
+      "defaults": { "Graphics/hd_cutscenes": "false" }
+    },
+    {
+      "id": "icon_set",
+      "label": "Button Prompts",
+      "group": "Controls",
+      "help": "Which button icons to show in-game.",
+      "choices": [
+        { "label": "PlayStation", "set": { "Controls/icon_set": "0" } },
+        { "label": "Xbox", "set": { "Controls/icon_set": "1" } },
+        { "label": "Keyboard", "set": { "Controls/icon_set": "2" } }
+      ],
+      "defaults": { "Controls/icon_set": "0" }
+    },
+    {
+      "id": "invert_camera_x",
+      "label": "Invert Camera X",
+      "group": "Controls",
+      "help": "Reverses horizontal camera movement.",
+      "choices": [
+        { "label": "Off", "set": { "Controls/invert_camera_x": "false" } },
+        { "label": "On", "set": { "Controls/invert_camera_x": "true" } }
+      ],
+      "defaults": { "Controls/invert_camera_x": "false" }
+    },
+    {
+      "id": "invert_camera_y",
+      "label": "Invert Camera Y",
+      "group": "Controls",
+      "help": "Reverses vertical camera movement.",
+      "choices": [
+        { "label": "Off", "set": { "Controls/invert_camera_y": "false" } },
+        { "label": "On", "set": { "Controls/invert_camera_y": "true" } }
+      ],
+      "defaults": { "Controls/invert_camera_y": "false" }
+    },
+    {
+      "id": "hud_scale",
+      "label": "Game HUD Scale",
+      "group": "Interface",
+      "help": "Scales the in-game health/spirit bars and Beast Select wheel.",
+      "slider": {
+        "key": "Interface/game_hud_scale",
+        "min": 0.5,
+        "max": 1.25,
+        "step": 0.05,
+        "format": "%.2f"
+      },
+      "defaults": { "Interface/game_hud_scale": "1.00" }
+    },
+    {
+      "id": "menu_language",
+      "label": "Overlay Menu Language (F1)",
+      "group": "Interface",
+      "help": "Language used in the in-game F1 settings menu.",
+      "choices": [
+        { "label": "English", "set": { "Interface/menu_language": "1" } },
+        { "label": "Portugues", "set": { "Interface/menu_language": "0" } },
+        { "label": "Espanol", "set": { "Interface/menu_language": "2" } }
+      ],
+      "defaults": { "Interface/menu_language": "1" }
+    }
+  ],
+  "saves": [
+    "{data}/saves"
+  ],
+  "folders": {
+    "mods": "{data}/mods",
+    "logs": "{data}/logs"
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" },
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
+    { "id": "logs", "label": "Open Logs Folder", "open": "logs" }
+  ]
+}
